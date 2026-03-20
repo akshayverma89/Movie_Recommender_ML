@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Movie Recommender</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            text-align: center;
+            padding: 20px;
+        }
+
+        form {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        input[list], button {
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 6px;
+            border: none;
+        }
+
+        input[list] {
+            width: 260px;
+            outline: none;
+        }
+
+        button {
+            background-color: #2563eb;
+            color: white;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+        }
+
+        .movies {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .movie-card {
+            background: #020617;
+            padding: 10px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .movie-card img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .movie-card p {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🎬 Movie Recommender System</h1>
+
+<form method="POST">
+    <!-- Searchable Input -->
+    <input list="movie-list" name="movie" placeholder="Type or select a movie" required>
+
+    <datalist id="movie-list">
+        {% for movie in movies %}
+            <option value="{{ movie }}">
+        {% endfor %}
+    </datalist>
+
+    <button type="submit">Recommend</button>
+</form>
+
+{% if recommendations %}
+<div class="movies">
+    {% for rec in recommendations %}
+    <div class="movie-card">
+        <img src="{{ rec.poster }}" alt="{{ rec.title }}">
+        <p>{{ rec.title }}</p>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+</body>
+</html>

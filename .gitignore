@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+myenv/
+venv/
+ENV/
+.env
+
+# Flask
+instance/
+.webassets-cache
+
+dist/
+build/
+.eggs/
+*.egg-info/
+*.egg
+
+# IDEs and editors
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Pickle files and model artifacts
+*.pkl
+*.pickle
+
+# Node modules (if any)
+node_modules/
+
+# PyCharm
+.idea/
+
+# Jupyter notebooks
+.ipynb_checkpoints/
+
+# local config
+.env
+
+# others
+*.sqlite3
